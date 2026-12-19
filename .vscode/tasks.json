@@ -1,0 +1,41 @@
+{
+  "version": "2.0.0",
+  "options": {
+    "env": { "PATH": "C:\\msys64\\ucrt64\\bin;${env:PATH}" }
+  },
+  "tasks": [
+    {
+      "label": "AoC: build",
+      "type": "process",
+      "command": "C:/msys64/ucrt64/bin/gcc.exe",
+      "args": [
+        "-std=c17", "-Wall", "-Wextra", "-g",
+        "-I${workspaceFolder}/lib",
+        "${file}",
+        "-o", "${fileDirname}/${fileBasenameNoExtension}.exe"
+      ],
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "AoC: build and run",
+      "type": "process",
+      "command": "${fileDirname}/${fileBasenameNoExtension}.exe",
+      "args": ["${input:whichInput}"],
+      "dependsOn": "AoC: build",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "whichInput",
+      "type": "pickString",
+      "description": "Which input?",
+      "options": [
+        "${fileDirname}/example.txt",
+        "${workspaceFolder}/inputs/${relativeFileDirname}.txt"
+      ],
+      "default": "${fileDirname}/example.txt"
+    }
+  ]
+}

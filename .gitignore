@@ -17,4 +17,11 @@ target/
 build/
 dist/
 .idea/
-.vscode/
+
+# C build output
+*.exe
+*.o
+*.obj
+*.pdb
+*.ilk
+*.dSYM/
