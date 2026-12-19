@@ -1,0 +1,20 @@
+# Puzzle inputs are personal and shouldn't be published
+inputs/
+input.txt
+input*.txt
+
+# Session cookie for fetching inputs
+.session
+.env
+
+# Common build/cache output
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+target/
+build/
+dist/
+.idea/
+.vscode/
